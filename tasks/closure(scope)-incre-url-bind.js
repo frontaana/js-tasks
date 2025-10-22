@@ -1,4 +1,22 @@
-// task 1
+// инкапсуляция, счетчики
+
+// task 0 - Counter +1
+
+function createCounter() {
+  let count = 0;
+  return function() {
+    count++;
+    console.log(count);
+  };
+}
+
+const counter = createCounter();
+
+counter(); // 1
+counter(); // 2
+counter(); // 3
+
+// task 1 --Incrementor
 
 function createIncrementor(n) {
   return function(num) {
@@ -12,20 +30,20 @@ const addTenIncrementor = createIncrementor(10);
 console.log(addOneIncrementor(10));
 console.log(addTenIncrementor(20));
 
-// task 2
+// task 2 --UrlDomain
 
-function urlDomain(domain) {
+function createUrlDomain(domain) {
 
   return function(url) {
     return `https://${url}.${domain}`
   }
 }
 
-const comUrl = urlDomain('com');
+const createComUrl = createUrlDomain('com');
 
-console.log(comUrl('google'));
+console.log(createComUrl('google'));
 
-// task 3
+// task 3 
 
 function logPerson() {
   console.log(`Person: ${this.name}, ${this.age}, ${this.job}`);
@@ -34,10 +52,13 @@ function logPerson() {
 const person1 = { name: 'John', age: '25', job: 'Backend'};
 const person2 = { name: 'July', age: '24', job: 'Frontend'};
 
-bind(person1, logPerson);
-bind(person2, logPerson);
+bind(person1, logPerson)();
+bind(person2, logPerson)();
 
-//
+logPerson.bind(person1)();
+logPerson.bind(person2)();
+
+// task 4 --своя bind функция
 
 function bind(context, fn) {
   return function(...args) {
