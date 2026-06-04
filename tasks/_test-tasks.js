@@ -199,17 +199,18 @@ Promise.resolve().then(function() {
   }, 0);
 })
 
-// fetch("https://api.example.com/data")
-//   .then(response => response.json())
-//   .then(data => {
-//     console.log("Данные получены:", data);
-//   });
+fetch("https://api.example.com/data")
+  .then(response => response.json())
+  .then(data => {
+    console.log("Данные получены:", data);
+  });
 
 requestAnimationFrame(function() {
   console.log("7");
 });
 
 console.log("6");
+// 1 6 4 7 2 3 5 
 
 // Варианты ответов
 // 1,4,6,7,2,5,3
